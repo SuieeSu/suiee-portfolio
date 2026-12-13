@@ -4,9 +4,18 @@
 img[data-page].sharp{background-image:none}section img{height:auto;cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){header{flex-wrap:wrap;height:86px;padding:9px 3%}nav{order:3;width:100%;overflow:auto;white-space:nowrap;gap:18px;padding-bottom:6px}section,article{scroll-margin-top:86px}.tools{gap:14px;font-size:12px}#lab{flex-direction:column;padding:35px 4%}#lab img{width:80%;height:65vw}h1{font-size:12vw}footer{font-size:12px}}
 .filmbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}.filmbar select{font:inherit;padding:7px;color:white;background:#132442;border:1px solid #8191ad;border-radius:5px}.filmbar a{text-decoration:underline;text-underline-offset:5px}#film video{aspect-ratio:16/9;object-fit:contain}#notice{padding:12px;font-size:14px}
-@media(min-width:801px){header nav{margin-left:auto}}</style>
+@media(min-width:801px){header nav{margin-left:auto}}#portfolio-pdf{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:clamp(28px,4vw,70px) 3%;border-block:1px solid #ddd}
+#portfolio-pdf h2{font-size:clamp(18px,2vw,32px);letter-spacing:-.035em;margin:0}
+#portfolio-pdf a{text-decoration:underline;text-underline-offset:5px;display:inline-block;padding:12px 0}
+#portfolio-pdf small{color:#555;margin-left:8px;font-size:13px}
+</style>
 <header><a href="#cover" aria-label="Suiee Su Design home"><img src="logo.svg" style="width:112px;height:35px" alt="Suiee Su Design"></a><nav></nav></header>
-<main></main><footer>Yuying Su · Suiee<a href="mailto:1453387756@qq.com">1453387756@qq.com</a><a href="#cover">Top ↑</a></footer>
+<main></main>
+<section id="portfolio-pdf" aria-labelledby="pdf-heading">
+<h2 id="pdf-heading">Prefer to view the full portfolio offline?</h2>
+<div><a href="Su%20Yuying-Suiee-Portfolio.pdf" download="Su Yuying-Suiee-Portfolio.pdf">Download Portfolio PDF ↓</a> <small>(66.8 MB)</small></div>
+</section>
+<footer>Yuying Su · Suiee<a href="mailto:1453387756@qq.com">1453387756@qq.com</a><a href="#cover">Top ↑</a></footer>
 <dialog><div class=tools><span id=label></span><button onclick="zoom(.75)">−</button><button onclick="zoom(1.33)">＋</button><button onclick="dlg.close()">Close ×</button></div><div id=view></div></dialog>
 <script src=text.js defer></script><script>
 const projects=[['tides','TIDES',2,6],['duneflow','DuneFlow',7,11],['bra','Side-Fastening Bra',12,14],['mono','MONO·GRID',15,18]]
