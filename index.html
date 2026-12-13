@@ -50,12 +50,26 @@ if(navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiv
  quality.value='tides-lite.mp4'
  film.src=quality.value
 }
-quality.onchange=()=>{
+let automatic=true, slowTimer
+function switchFilm(){
+ clearTimeout(slowTimer)
  const pos=film.currentTime, resume=!film.paused
  film.src=quality.value
  if(pos) film.currentTime=pos
  if(resume) film.play().catch(()=>{})
 }
+quality.onchange=()=>{automatic=false;switchFilm()}
+film.addEventListener('waiting',()=>{
+ clearTimeout(slowTimer)
+ if(!automatic || quality.selectedIndex!==0) return
+ slowTimer=setTimeout(()=>{
+  if(!film.paused && film.readyState<3 && automatic){
+   quality.value='tides-lite.mp4'
+   switchFilm()
+  }
+ },4000)
+})
+for(const ev of ['playing','pause','ended']) film.addEventListener(ev,()=>clearTimeout(slowTimer))
 film.onwaiting=()=>notice.textContent=quality.selectedIndex?'Buffering…':'Buffering… Try 540p for a slower connection.'
 film.onplaying=film.oncanplay=film.onemptied=()=>notice.textContent=''
 film.onerror=()=>notice.textContent='Try the other quality setting or download the original.'
