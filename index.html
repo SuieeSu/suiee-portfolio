@@ -4,6 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px Arial;color:#111}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}a:hover,button:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}header,footer,nav,.tools{display:flex;align-items:center;gap:2vw}header,footer{padding:0 3%;height:60px;justify-content:space-between;background:white}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}header>a:first-child{font-weight:900;letter-spacing:-1px;font-size:22px}nav,.tools{font-size:13px}section,article{scroll-margin-top:60px}section{position:relative}img,video{width:100%;display:block}section img:not([src]){visibility:hidden}section img{height:auto;cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){header{flex-wrap:wrap;height:86px;padding:9px 3%}nav{order:3;width:100%;overflow:auto;white-space:nowrap;gap:18px;padding-bottom:6px}section,article{scroll-margin-top:86px}.tools{gap:14px;font-size:12px}#lab{flex-direction:column;padding:35px 4%}#lab img{width:80%;height:65vw}h1{font-size:12vw}footer{font-size:12px}}
+.filmbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}.filmbar select{font:inherit;padding:7px;color:white;background:#132442;border:1px solid #8191ad;border-radius:5px}.filmbar a{text-decoration:underline;text-underline-offset:5px}#film video{aspect-ratio:16/9;object-fit:contain}#notice{padding:12px;font-size:14px}
 </style>
 <header><a href="#cover" aria-label="Suiee Su Design home"><img src="logo.svg" style="width:112px;height:35px" alt="Suiee Su Design"></a><nav></nav><a href="mailto:1453387756@qq.com">Contact ↗</a></header>
 <main></main><footer>Yuying Su · Suiee<a href="mailto:1453387756@qq.com">1453387756@qq.com</a><a href="#cover">Top ↑</a></footer>
@@ -36,18 +37,51 @@ let html=spread(1,'cover')
 for(let [id,name,start,end] of projects){
 html+='<article id="'+id+'" aria-label="'+name+'">'
 for(let i=start;i<=end;i++)html+=spread(i)
-if(start===2)html+='<section id="film">TIDES / Cockpit demonstration<video controls playsinline preload="metadata" src="tides.mp4" aria-label="TIDES demonstration"></video></section>'
+if(start===2)html+=`<section id="film">TIDES / Cockpit demonstration
+<video controls playsinline preload="none" poster="tides-cover.jpg" src="tides-web.mp4" aria-label="TIDES demonstration"></video>
+<div class="filmbar"><label>Quality <select id="quality"><option value="tides-web.mp4">1080p HD</option><option value="tides-lite.mp4">540p · Low data</option></select></label>
+<a href="tides.mp4" download="TIDES-Original-1080p.mp4">Download original ↓ (85.8 MB)</a></div>
+<div id="notice" role="status"></div></section>`
 html+='</article>'}
-document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee.png" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
+document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee-preview.webp" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
 projects.forEach(([id,name],i)=>document.querySelector('#cover').insertAdjacentHTML('beforeend',`<a href="#${id}" aria-label="${name}" style="top:${25*i}%"></a>`))
+const film=document.querySelector('#film video'),quality=document.querySelector('#quality'),notice=document.querySelector('#notice')
+if(navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || matchMedia('(max-width: 600px)').matches){
+ quality.value='tides-lite.mp4'
+ film.src=quality.value
+}
+quality.onchange=()=>{
+ const pos=film.currentTime, resume=!film.paused
+ film.src=quality.value
+ if(pos) film.currentTime=pos
+ if(resume) film.play().catch(()=>{})
+}
+film.onwaiting=()=>notice.textContent=quality.selectedIndex?'Buffering…':'Buffering… Try 540p for a slower connection.'
+film.onplaying=film.oncanplay=film.onemptied=()=>notice.textContent=''
+film.onerror=()=>notice.textContent='Try the other quality setting or download the original.'
 const spreads = document.querySelectorAll('img[data-page]')
 function loadSpread(img) {
  if(img.hasAttribute('srcset')) return
  const i = img.dataset.page
+ if([7,12,15].includes(+i)) img.fetchPriority='high'
  img.sizes = "(max-width: 600px) min(100vw, 400px), 100vw"
  img.srcset = `display/1200-${i}.webp 1200w, display/1920-${i}.webp 1920w, display/2880-${i}.webp 2880w`
  img.src = `display/1200-${i}.webp`
 }
+// Prioritize the selected project before the browser finishes the anchor jump.
+function prioritize(link){
+ const img=document.getElementById(link.hash.slice(1))?.querySelector('img[data-page]')
+ if(img){img.fetchPriority='high';loadSpread(img)}
+}
+document.querySelectorAll('nav a,#cover a').forEach(link=>{
+ let hover
+ link.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse')hover=setTimeout(()=>prioritize(link),140)
+ })
+ link.addEventListener('pointerleave',()=>clearTimeout(hover))
+ link.addEventListener('pointerdown',()=>prioritize(link))
+ link.addEventListener('focus',()=>prioritize(link))
+})
 const nearScreen = new IntersectionObserver(entries=>{
  for(const entry of entries) if(entry.isIntersecting) loadSpread(entry.target)
 },{rootMargin:'320px 0px'})
@@ -63,6 +97,9 @@ const release = new IntersectionObserver(entries=>{
 },{rootMargin:'1200px 0px'})
 spreads.forEach((img,i)=>{
  if(i<2) loadSpread(img)
+ img.addEventListener('error',()=>{
+  if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src='s'+img.dataset.page+'.webp'}
+ })
  nearScreen.observe(img)
  release.observe(img)
 })
