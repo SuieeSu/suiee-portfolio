@@ -1,14 +1,17 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon" href="su.svg" type="image/svg+xml"><title>Yuying Su · Suiee’s Portfolio</title>
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="display/1200-1.webp 1200w, display/1920-1.webp 1920w, display/2880-1.webp 2880w" imagesizes="(max-width: 600px) min(100vw, 400px), 100vw">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="display/1200-2.webp 1200w, display/1920-2.webp 1920w, display/2880-2.webp 2880w" imagesizes="(max-width: 600px) min(100vw, 400px), 100vw">
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#111}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}a:hover,button:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}header,footer,nav,.tools{display:flex;align-items:center;gap:2vw}header,footer{padding:0 3%;height:60px;justify-content:space-between;background:white}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}header>a:first-child{font-weight:900;letter-spacing:-1px;font-size:22px}nav,.tools{font-size:13px}section,article{scroll-margin-top:60px}section{position:relative}img,video{width:100%;display:block}section img{cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
+*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#111}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}a:hover,button:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}header,footer,nav,.tools{display:flex;align-items:center;gap:2vw}header,footer{padding:0 3%;height:60px;justify-content:space-between;background:white}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}header>a:first-child{font-weight:900;letter-spacing:-1px;font-size:22px}nav,.tools{font-size:13px}section,article{scroll-margin-top:60px}section{position:relative}img,video{width:100%;display:block}section img:not([src]){visibility:hidden}section img{height:auto;cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){header{flex-wrap:wrap;height:86px;padding:9px 3%}nav{order:3;width:100%;overflow:auto;white-space:nowrap;gap:18px;padding-bottom:6px}section,article{scroll-margin-top:86px}.tools{gap:14px;font-size:12px}#lab{flex-direction:column;padding:35px 4%}#lab img{width:80%;height:65vw}h1{font-size:12vw}footer{font-size:12px}}
 </style>
 <header><a href="#cover" aria-label="Suiee Su Design home"><img src="logo.svg" style="width:112px;height:35px" alt="Suiee Su Design"></a><nav></nav><a href="mailto:1453387756@qq.com">Contact ↗</a></header>
 <main></main><footer>Yuying Su · Suiee<a href="mailto:1453387756@qq.com">1453387756@qq.com</a><a href="#cover">Top ↑</a></footer>
 <dialog><div class=tools><span id=label></span><button onclick="zoom(.75)">−</button><button onclick="zoom(1.33)">＋</button><button onclick="dlg.close()">Close ×</button></div><div id=view></div></dialog>
-<script src=text.js></script><script>
+<script src=text.js defer></script><script>
 const projects=[['tides','TIDES',2,6],['duneflow','DuneFlow',7,11],['bra','Side-Fastening Bra',12,14],['mono','MONO·GRID',15,18]]
 const dlg=document.querySelector('dialog'), view=document.querySelector('#view')
+dlg.addEventListener('close',()=>view.replaceChildren())
 let size
 function zoom(k){size=Math.max(.25,Math.min(4,size*k));view.firstChild.style.width=3900*size+'px'}
 function show(i){
@@ -16,7 +19,7 @@ size=Math.min(1,Math.max(.57,innerWidth/2300))
 document.querySelector('#label').textContent='Portfolio / '+i
 view.innerHTML='<img src="'+i+'.webp" alt="Spread '+i+'">'
 zoom(1);dlg.showModal();view.scrollTo(0,0)}
-function spread(i,id=''){return `<section id="${id||'page'+i}"><img loading="${i<=2?'eager':'lazy'}" src="s${i}.webp" srcset="s${i}.webp 1750w, ${i}.webp 3900w" alt="" ${id?'':'onclick="show('+i+')"'}>${id?'':`<div class=tools><span>${String(i).padStart(2,'0')} / 19</span>${i===2?'<a href="#film">Play film ↓</a>':''}<button onclick="show(${i})">Enlarge ＋</button></div>`}</section>`}
+function spread(i,id=''){return `<section id="${id||'page'+i}"><img data-page="${i}" decoding="async" fetchpriority="${i<=2?'high':'auto'}" width="2970" height="1050" alt="Portfolio / ${i}" ${id?'':'onclick="show('+i+')"'}>${id?'':`<div class=tools><span>${String(i).padStart(2,'0')} / 19</span>${i===2?'<a href="#film">Play film ↓</a>':''}<button onclick="show(${i})">Enlarge ＋</button></div>`}</section>`}
 document.querySelector('nav').innerHTML=[...projects,['lab','Creative Coding']].map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')
 let html=spread(1,'cover')
 for(let [id,name,start,end] of projects){
@@ -26,7 +29,35 @@ if(start===2)html+='<section id="film">TIDES / Cockpit demonstration<video contr
 html+='</article>'}
 document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee.png" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
 projects.forEach(([id,name],i)=>document.querySelector('#cover').insertAdjacentHTML('beforeend',`<a href="#${id}" aria-label="${name}" style="top:${25*i}%"></a>`))
-document.querySelectorAll('section img').forEach((el,i)=>el.alt=pages[i].slice(0,150))
+const spreads = document.querySelectorAll('img[data-page]')
+function loadSpread(img) {
+ if(img.hasAttribute('srcset')) return
+ const i = img.dataset.page
+ img.sizes = "(max-width: 600px) min(100vw, 400px), 100vw"
+ img.srcset = `display/1200-${i}.webp 1200w, display/1920-${i}.webp 1920w, display/2880-${i}.webp 2880w`
+ img.src = `display/1200-${i}.webp`
+}
+const nearScreen = new IntersectionObserver(entries=>{
+ for(const entry of entries) if(entry.isIntersecting) loadSpread(entry.target)
+},{rootMargin:'320px 0px'})
+// On small screens detach distant images, keeping a buffer for reverse scrolling.
+const compact = matchMedia('(max-width: 960px), (pointer: coarse)')
+const release = new IntersectionObserver(entries=>{
+ for(const entry of entries) {
+  if(entry.isIntersecting || !compact.matches) continue
+  const img=entry.target
+  img.removeAttribute('src')
+  img.removeAttribute('srcset')
+ }
+},{rootMargin:'1200px 0px'})
+spreads.forEach((img,i)=>{
+ if(i<2) loadSpread(img)
+ nearScreen.observe(img)
+ release.observe(img)
+})
+document.addEventListener('DOMContentLoaded',()=>{
+ if(typeof pages!=='undefined') spreads.forEach((img,i)=>img.alt=pages[i].slice(0,150))
+})
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>document.querySelector('nav a[href="#'+e.target.id+'"]').classList.toggle('active',e.isIntersecting)),{rootMargin:'-25% 0px -50%'})
 document.querySelectorAll('article').forEach(el=>obs.observe(el))
 </script></html>
