@@ -44,7 +44,7 @@ if(start===2)html+=`<section id="film">TIDES / Cockpit demonstration
 <a href="tides.mp4" download="TIDES-Original-1080p.mp4">Download original ↓ (85.8 MB)</a></div>
 <p style="font-size:14px;line-height:1.5;color:#c4cee0;margin:18px 0 0">Please allow a moment for the video to load. For a slower connection, choose 540p.</p><div id="notice" role="status"></div></section>`
 html+='</article>'}
-document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee-preview.webp" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
+document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html?v=3567571" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee-preview.webp" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
 projects.forEach(([id,name],i)=>document.querySelector('#cover').insertAdjacentHTML('beforeend',`<a href="#${id}" aria-label="${name}" style="top:${25*i}%"></a>`))
 const film=document.querySelector('#film video'),quality=document.querySelector('#quality'),notice=document.querySelector('#notice')
 const lite='tides-lite.mp4', standard='tides-720.mp4'
