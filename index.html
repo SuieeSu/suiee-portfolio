@@ -17,7 +17,18 @@ function zoom(k){size=Math.max(.25,Math.min(4,size*k));view.firstChild.style.wid
 function show(i){
 size=Math.min(1,Math.max(.57,innerWidth/2300))
 document.querySelector('#label').textContent='Portfolio / '+i
-view.innerHTML='<img src="'+i+'.webp" alt="Spread '+i+'">'
+const preview=document.createElement('img')
+preview.alt='Spread '+i
+preview.src=spreads[i-1].currentSrc || 'display/1200-'+i+'.webp'
+view.replaceChildren(preview)
+const full=new Image()
+full.alt=preview.alt
+full.src=i+'.webp'
+full.decode().then(()=>{
+ if(view.firstChild!==preview || !dlg.open) return
+ full.style.width=preview.style.width
+ preview.replaceWith(full)
+}).catch(()=>{if(view.firstChild===preview) document.querySelector('#label').textContent+=' · Preview'})
 zoom(1);dlg.showModal();view.scrollTo(0,0)}
 function spread(i,id=''){return `<section id="${id||'page'+i}"><img data-page="${i}" decoding="async" fetchpriority="${i<=2?'high':'auto'}" width="2970" height="1050" alt="Portfolio / ${i}" ${id?'':'onclick="show('+i+')"'}>${id?'':`<div class=tools><span>${String(i).padStart(2,'0')} / 19</span>${i===2?'<a href="#film">Play film ↓</a>':''}<button onclick="show(${i})">Enlarge ＋</button></div>`}</section>`}
 document.querySelector('nav').innerHTML=[...projects,['lab','Creative Coding']].map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')
