@@ -97,6 +97,19 @@ document.querySelectorAll('nav a,#cover a').forEach(link=>{
  link.addEventListener('pointerdown',()=>prioritize(link))
  link.addEventListener('focus',()=>prioritize(link))
 })
+const studioLink=document.querySelector('#lab a[href="studio.html"]')
+let studioWarm
+function warmStudio(){
+ if(!film.paused||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType))return
+ for(const file of ['espresso-lib.js','espresso-model.bin']){
+  if(document.querySelector('link[href="'+file+'"]'))continue
+  const hint=document.createElement('link')
+  hint.rel='prefetch';hint.href=file;hint.fetchPriority='low';document.head.append(hint)
+ }
+}
+studioLink.addEventListener('pointerenter',()=>studioWarm=setTimeout(warmStudio,200))
+studioLink.addEventListener('pointerleave',()=>clearTimeout(studioWarm))
+studioLink.addEventListener('focus',warmStudio)
 const nearby=new Set()
 const visible=new Set()
 const inView=new IntersectionObserver(entries=>{
