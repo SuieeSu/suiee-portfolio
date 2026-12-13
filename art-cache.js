@@ -8,7 +8,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url)
  if(req.method!=='GET'||url.origin!==location.origin||url.search||req.headers.has('range')||
- !/^\/espresso-(?:lib\.js|model\.bin|poster\.webp)$/.test(url.pathname)&& !/^\/(?:display\/(?:1200|1920|2880)-\d{1,2}|\d{1,2}|previews|coffee-preview)\.webp$/.test(url.pathname)) return
+ !/^\/espresso-(?:lib\.js|model\.bin|poster\.webp)$/.test(url.pathname)&& !/^\/(?:display\/(?:1200|1920|2880)-\d{1,2}|\d{1,2}|previews|coffee-preview)\.(?:webp|avif)$/.test(url.pathname)) return
  event.respondWith((async()=>{
   const cache=await caches.open(version).catch(()=>null)
   if(!cache)return fetch(req)
