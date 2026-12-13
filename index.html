@@ -2,7 +2,8 @@
 <link rel="preload" as="image" fetchpriority="high" imagesrcset="display/1200-1.webp 1200w, display/1920-1.webp 1920w, display/2880-1.webp 2880w" imagesizes="(max-width: 600px) min(100vw, 400px), 100vw">
 <link rel="preload" as="image" fetchpriority="high" imagesrcset="display/1200-2.webp 1200w, display/1920-2.webp 1920w, display/2880-2.webp 2880w" imagesizes="(max-width: 600px) min(100vw, 400px), 100vw">
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#111}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}a:hover,button:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}header,footer,nav,.tools{display:flex;align-items:center;gap:2vw}header,footer{padding:0 3%;height:60px;justify-content:space-between;background:white}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}header>a:first-child{font-weight:900;letter-spacing:-1px;font-size:22px}nav,.tools{font-size:13px}section,article{scroll-margin-top:60px}section{position:relative}img,video{width:100%;display:block}section img:not([src]){visibility:hidden}section img{height:auto;cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
+*{box-sizing:border-box}body{margin:0;font:15px Arial;color:#111}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}a:hover,button:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}header,footer,nav,.tools{display:flex;align-items:center;gap:2vw}header,footer{padding:0 3%;height:60px;justify-content:space-between;background:white}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}header>a:first-child{font-weight:900;letter-spacing:-1px;font-size:22px}nav,.tools{font-size:13px}section,article{scroll-margin-top:60px}section{position:relative}img,video{width:100%;display:block}img[data-page]{background:url(previews.webp) center var(--row)/100% 1900% no-repeat;color:transparent;font-size:0}
+img[data-page].sharp{background-image:none}section img{height:auto;cursor:zoom-in;aspect-ratio:99/35}.tools{padding:12px 3%;background:#0001}.tools span{margin-right:auto}#tides,#film{background:#070f21;color:white}#duneflow{background:#211405;color:white}#bra{background:#ffece7}#mono{background:#eef2f7}#film{padding:3% 6%;text-align:center}video{max-height:77vh;background:black;margin:18px auto}#cover a{position:absolute;right:0;width:39%;height:25%}#cover a:hover{outline:2px solid;outline-offset:-3px}#cover img,#end img{cursor:auto}#lab{display:flex;align-items:center;justify-content:space-evenly;background:#f7f3ed;padding:4vw}#lab img{width:34%;height:34vw;object-fit:contain}h1{font-size:6vw;letter-spacing:-.06em;margin:2vw 0}#lab a{display:inline-block;border-bottom:1px solid;padding:10px 0;margin-right:20px}dialog{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#111;color:white}dialog .tools{height:56px}#view{height:calc(100% - 56px);overflow:auto}body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){header{flex-wrap:wrap;height:86px;padding:9px 3%}nav{order:3;width:100%;overflow:auto;white-space:nowrap;gap:18px;padding-bottom:6px}section,article{scroll-margin-top:86px}.tools{gap:14px;font-size:12px}#lab{flex-direction:column;padding:35px 4%}#lab img{width:80%;height:65vw}h1{font-size:12vw}footer{font-size:12px}}
 .filmbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}.filmbar select{font:inherit;padding:7px;color:white;background:#132442;border:1px solid #8191ad;border-radius:5px}.filmbar a{text-decoration:underline;text-underline-offset:5px}#film video{aspect-ratio:16/9;object-fit:contain}#notice{padding:12px;font-size:14px}
 </style>
@@ -31,7 +32,7 @@ full.decode().then(()=>{
  preview.replaceWith(full)
 }).catch(()=>{if(view.firstChild===preview) document.querySelector('#label').textContent+=' · Preview'})
 zoom(1);dlg.showModal();view.scrollTo(0,0)}
-function spread(i,id=''){return `<section id="${id||'page'+i}"><img data-page="${i}" decoding="async" fetchpriority="${i<=2?'high':'auto'}" width="2970" height="1050" alt="Portfolio / ${i}" ${id?'':'onclick="show('+i+')"'}>${id?'':`<div class=tools><span>${String(i).padStart(2,'0')} / 19</span>${i===2?'<a href="#film">Play film ↓</a>':''}<button onclick="show(${i})">Enlarge ＋</button></div>`}</section>`}
+function spread(i,id=''){return `<section id="${id||'page'+i}"><img style="--row:${(i-1)*100/18}%" data-page="${i}" decoding="async" fetchpriority="${i<=2?'high':'auto'}" width="2970" height="1050" alt="Portfolio / ${i}" ${id?'':'onclick="show('+i+')"'}>${id?'':`<div class=tools><span>${String(i).padStart(2,'0')} / 19</span>${i===2?'<a href="#film">Play film ↓</a>':''}<button onclick="show(${i})">Enlarge ＋</button></div>`}</section>`}
 document.querySelector('nav').innerHTML=[...projects,['lab','Creative Coding']].map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')
 let html=spread(1,'cover')
 for(let [id,name,start,end] of projects){
@@ -39,15 +40,15 @@ html+='<article id="'+id+'" aria-label="'+name+'">'
 for(let i=start;i<=end;i++)html+=spread(i)
 if(start===2)html+=`<section id="film">TIDES / Cockpit demonstration
 <video controls playsinline preload="none" poster="tides-cover.jpg" src="tides-web.mp4" aria-label="TIDES demonstration"></video>
-<div class="filmbar"><label>Quality <select id="quality"><option value="auto">Auto</option><option value="tides-web.mp4">1080p HD</option><option value="tides-lite.mp4">540p · Low data</option></select></label>
+<div class="filmbar"><label>Quality <select id="quality"><option value="auto">Auto</option><option value="tides-web.mp4">1080p HD</option><option value="tides-720.mp4">720p</option><option value="tides-lite.mp4">540p · Low data</option></select></label>
 <a href="tides.mp4" download="TIDES-Original-1080p.mp4">Download original ↓ (85.8 MB)</a></div>
 <p style="font-size:14px;line-height:1.5;color:#c4cee0;margin:18px 0 0">Please allow a moment for the video to load. For a slower connection, choose 540p.</p><div id="notice" role="status"></div></section>`
 html+='</article>'}
 document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee-preview.webp" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
 projects.forEach(([id,name],i)=>document.querySelector('#cover').insertAdjacentHTML('beforeend',`<a href="#${id}" aria-label="${name}" style="top:${25*i}%"></a>`))
 const film=document.querySelector('#film video'),quality=document.querySelector('#quality'),notice=document.querySelector('#notice')
-const lite='tides-lite.mp4', hd='tides-web.mp4'
-const defaultFile= navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || matchMedia('(max-width: 600px)').matches ? lite : hd
+const lite='tides-lite.mp4', standard='tides-720.mp4'
+const defaultFile= navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || matchMedia('(max-width: 600px)').matches ? lite : standard
 let slowTimer
 function switchFilm(file){
  clearTimeout(slowTimer)
@@ -64,7 +65,7 @@ quality.onchange=()=>switchFilm(quality.value==='auto'?defaultFile:quality.value
 function monitorBuffer(){
  clearTimeout(slowTimer)
  notice.textContent='Buffering…'
- if(quality.value!=='auto' || film.getAttribute('src')!==hd) return
+ if(quality.value!=='auto' || film.getAttribute('src')!==standard) return
  slowTimer=setTimeout(()=>{
   if(!film.paused && film.readyState<3 && quality.value==='auto') switchFilm(lite)
  },4000)
@@ -74,10 +75,10 @@ for(const ev of ['playing','pause','ended']) film.addEventListener(ev,()=>clearT
 film.onplaying=film.oncanplay=film.onemptied=()=>notice.textContent=''
 film.onerror=()=>notice.textContent='Try the other quality setting or download the original.'
 const spreads = document.querySelectorAll('img[data-page]')
-function loadSpread(img) {
+function loadSpread(img,background=false) {
  if(img.hasAttribute('srcset')) return
  const i = img.dataset.page
- if([7,12,15].includes(+i)) img.fetchPriority='high'
+ if([7,12,15].includes(+i)) img.fetchPriority=background===true?'low':'high'
  img.sizes = "(max-width: 600px) min(100vw, 400px), 100vw"
  img.srcset = `display/1200-${i}.webp 1200w, display/1920-${i}.webp 1920w, display/2880-${i}.webp 2880w`
  img.src = `display/1200-${i}.webp`
@@ -85,18 +86,29 @@ function loadSpread(img) {
 // Prioritize the selected project before the browser finishes the anchor jump.
 function prioritize(link){
  const img=document.getElementById(link.hash.slice(1))?.querySelector('img[data-page]')
- if(img){img.fetchPriority='high';loadSpread(img)}
+ if(img && film.paused){img.fetchPriority='high';loadSpread(img)}
 }
 document.querySelectorAll('nav a,#cover a').forEach(link=>{
  let hover
  link.addEventListener('pointerenter',e=>{
-  if(e.pointerType==='mouse')hover=setTimeout(()=>prioritize(link),140)
+  if(film.paused && e.pointerType==='mouse')hover=setTimeout(()=>prioritize(link),140)
  })
  link.addEventListener('pointerleave',()=>clearTimeout(hover))
  link.addEventListener('pointerdown',()=>prioritize(link))
  link.addEventListener('focus',()=>prioritize(link))
 })
+const nearby=new Set()
+const visible=new Set()
+const inView=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  if(e.isIntersecting){visible.add(e.target);loadSpread(e.target)}
+  else visible.delete(e.target)
+ }
+ scheduleNext()
+})
 const nearScreen = new IntersectionObserver(entries=>{
+ for(const e of entries) e.isIntersecting?nearby.add(e.target):nearby.delete(e.target)
+ if(!film.paused)return
  for(const entry of entries) if(entry.isIntersecting) loadSpread(entry.target)
 },{rootMargin:'320px 0px'})
 // On small screens detach distant images, keeping a buffer for reverse scrolling.
@@ -105,11 +117,38 @@ const release = new IntersectionObserver(entries=>{
  for(const entry of entries) {
   if(entry.isIntersecting || !compact.matches) continue
   const img=entry.target
+  img.classList.remove('sharp')
   img.removeAttribute('src')
   img.removeAttribute('srcset')
  }
 },{rootMargin:'1200px 0px'})
+let idleTimer
+function scheduleNext(){
+ clearTimeout(idleTimer)
+ if(!film.paused||document.hidden||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType))return
+ idleTimer=setTimeout(()=>{
+  const warm=()=>{
+   if(!film.paused||document.hidden||!visible.size||[...nearby].some(el=>!el.complete))return
+   const page=Math.max(...[...visible].map(el=>Number(el.dataset.page)))
+   const next=[7,12,15].find(n=>n>page)
+   if(!next||page<2)return
+   const target=spreads[next-1]
+   if(!target.hasAttribute('srcset')){
+    loadSpread(target,true)
+   }
+  }
+  if(window.requestIdleCallback)requestIdleCallback(warm)
+  else warm()
+ },1400)
+}
+film.addEventListener('play',()=>clearTimeout(idleTimer))
+film.addEventListener('pause',()=>{nearby.forEach(loadSpread);scheduleNext()})
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./art-cache.js').catch(()=>{})
+}
 spreads.forEach((img,i)=>{
+ inView.observe(img)
+ img.addEventListener('load',()=>{img.classList.add('sharp');scheduleNext()})
  if(i<2) loadSpread(img)
  img.addEventListener('error',()=>{
   if(img.hasAttribute('srcset')){img.removeAttribute('srcset');img.src='s'+img.dataset.page+'.webp'}
