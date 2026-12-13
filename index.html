@@ -39,38 +39,38 @@ html+='<article id="'+id+'" aria-label="'+name+'">'
 for(let i=start;i<=end;i++)html+=spread(i)
 if(start===2)html+=`<section id="film">TIDES / Cockpit demonstration
 <video controls playsinline preload="none" poster="tides-cover.jpg" src="tides-web.mp4" aria-label="TIDES demonstration"></video>
-<div class="filmbar"><label>Quality <select id="quality"><option value="tides-web.mp4">1080p HD</option><option value="tides-lite.mp4">540p · Low data</option></select></label>
+<div class="filmbar"><label>Quality <select id="quality"><option value="auto">Auto</option><option value="tides-web.mp4">1080p HD</option><option value="tides-lite.mp4">540p · Low data</option></select></label>
 <a href="tides.mp4" download="TIDES-Original-1080p.mp4">Download original ↓ (85.8 MB)</a></div>
-<div id="notice" role="status"></div></section>`
+<p style="font-size:14px;line-height:1.5;color:#c4cee0;margin:18px 0 0">Please allow a moment for the video to load. For a slower connection, choose 540p.</p><div id="notice" role="status"></div></section>`
 html+='</article>'}
 document.querySelector('main').innerHTML=html+`<article id="lab"><div>CREATIVE CODING &nbsp; / &nbsp; WEB EXPERIMENT<h1>SUNBEAM</h1><p>Espresso machine · Interactive product study</p><a href="studio.html" target="_blank" rel="noopener">Interactive studio ↗</a><a href="sunbeam.html" target="_blank" rel="noopener">Product site ↗</a></div><img loading=lazy src="coffee-preview.webp" alt="SUNBEAM espresso machine"></article>`+spread(19,'end')
 projects.forEach(([id,name],i)=>document.querySelector('#cover').insertAdjacentHTML('beforeend',`<a href="#${id}" aria-label="${name}" style="top:${25*i}%"></a>`))
 const film=document.querySelector('#film video'),quality=document.querySelector('#quality'),notice=document.querySelector('#notice')
-if(navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || matchMedia('(max-width: 600px)').matches){
- quality.value='tides-lite.mp4'
- film.src=quality.value
-}
-let automatic=true, slowTimer
-function switchFilm(){
+const lite='tides-lite.mp4', hd='tides-web.mp4'
+const defaultFile= navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || matchMedia('(max-width: 600px)').matches ? lite : hd
+let slowTimer
+function switchFilm(file){
  clearTimeout(slowTimer)
- const pos=film.currentTime, resume=!film.paused
- film.src=quality.value
- if(pos) film.currentTime=pos
- if(resume) film.play().catch(()=>{})
+ if(film.getAttribute('src')!==file){
+  const pos=film.currentTime, resume=!film.paused
+  film.src=file
+  if(pos) film.currentTime=pos
+  if(resume) film.play().catch(()=>{})
+ }else if(!film.paused && film.readyState<3) monitorBuffer()
 }
-quality.onchange=()=>{automatic=false;switchFilm()}
-film.addEventListener('waiting',()=>{
+quality.value='auto'
+switchFilm(defaultFile)
+quality.onchange=()=>switchFilm(quality.value==='auto'?defaultFile:quality.value)
+function monitorBuffer(){
  clearTimeout(slowTimer)
- if(!automatic || quality.selectedIndex!==0) return
+ notice.textContent='Buffering…'
+ if(quality.value!=='auto' || film.getAttribute('src')!==hd) return
  slowTimer=setTimeout(()=>{
-  if(!film.paused && film.readyState<3 && automatic){
-   quality.value='tides-lite.mp4'
-   switchFilm()
-  }
+  if(!film.paused && film.readyState<3 && quality.value==='auto') switchFilm(lite)
  },4000)
-})
+}
+film.onwaiting=monitorBuffer
 for(const ev of ['playing','pause','ended']) film.addEventListener(ev,()=>clearTimeout(slowTimer))
-film.onwaiting=()=>notice.textContent=quality.selectedIndex?'Buffering…':'Buffering… Try 540p for a slower connection.'
 film.onplaying=film.oncanplay=film.onemptied=()=>notice.textContent=''
 film.onerror=()=>notice.textContent='Try the other quality setting or download the original.'
 const spreads = document.querySelectorAll('img[data-page]')
