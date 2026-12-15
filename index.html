@@ -360,7 +360,16 @@ main{display:flex;flex-direction:column}#intro{height:200svh;flex:none}#story se
 #coffee p{margin:20px 0}#coffee button{margin-right:20px}
 #sheet .bio img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% center}
 @media(max-width:800px){#bar div{display:none}#coffee{flex-direction:column;padding:10vw 5vw}#coffee img{width:75vw}#movie{font-size:13px}}
-#takeover[data-project="coffee"] img,#takeover[data-project="dune"] img{object-fit:contain}#takeover[data-project="coffee"] #postertext{background:linear-gradient(90deg,#0009,transparent 46%)}#takeover[data-project="coffee"] h2{font-size:6vw}#takeover[data-project="coffee"] p{max-width:30vw;font-size:1.65vw}@media(max-aspect-ratio:1/1){#takeover[data-project="coffee"] p{max-width:90vw;font-size:4vw}} </style>
+#takeover[data-project="coffee"] img{object-fit:contain}#takeover[data-project="coffee"] #postertext{background:linear-gradient(90deg,#0009,transparent 46%)}#takeover[data-project="coffee"] h2{font-size:6vw}#takeover[data-project="coffee"] p{max-width:30vw;font-size:1.65vw}@media(max-aspect-ratio:1/1){#takeover[data-project="coffee"] p{max-width:90vw;font-size:4vw}} 
+#takeover[data-project="dune"] img{width:100%;height:auto;position:absolute;top:50%;transform:translateY(-50%);mask-image:none}@media(min-aspect-ratio:198/100){#pin:has([data-project="dune"]){height:50.51vw}#intro:has([data-project="dune"]){height:101.02vw}}
+#takeover[data-project="dune"] #postertext{padding:0 2.5% 5%;background:linear-gradient(90deg,#000a,transparent 26%)}
+#takeover[data-project="dune"] h2{font-size:4.45vw}
+#takeover[data-project="dune"] p{max-width:20vw;font-size:1.34vw;line-height:1.3}
+@media(max-aspect-ratio: 5/4){
+#takeover[data-project="dune"] #postertext{padding:0 5% 6%;background:linear-gradient(transparent 84%,#000b)}
+#takeover[data-project="dune"] h2{font-size:min(9vw,6svh)}
+#takeover[data-project="dune"] p{max-width:90vw;font-size:min(4vw,2.4svh);margin-top:4px}}
+</style>
 <link rel="preload" as="image" href="gallery/tides-card.webp" fetchpriority="high"><style>.spread,.endpage{background:url(previews.webp) center var(--row)/100% 1900% no-repeat}.spread picture{display:block}.spread img,.endpage{opacity:0;transition:opacity .2s}.spread img.ready,.endpage.ready{opacity:1}</style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -587,7 +596,7 @@ function mark(){
  const p=works[sel];cap.innerHTML='<strong>'+p.name+'</strong><span>'+p.type+'</span>';
  plus.setAttribute('aria-label','Explore '+p.name);$('#counter b').textContent='0'+(sel+1);
  $$('#ticks button').forEach((b,i)=>b.setAttribute('aria-current',i===sel));
- take.dataset.project=p.id;poster(p);$('#postertext').innerHTML='<h2>'+p.name+'</h2><p>'+p.line+'</p>';
+ take.dataset.project=p.id;if(W/V>=1.97||innerWidth/innerHeight>=1.97)resize();poster(p);$('#postertext').innerHTML='<h2>'+p.name+'</h2><p>'+p.line+'</p>';
  if(!reduce.matches)cap.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:350});
 }
 function select(i,instant=false){
