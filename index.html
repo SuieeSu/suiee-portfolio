@@ -427,7 +427,7 @@ main{display:flex;flex-direction:column}#intro{height:200svh;flex:none}#story se
 <dialog id="sheet" aria-label="Portfolio menu"><div id="sheetinner"></div></dialog>
 <dialog id="viewer" aria-label="Design board viewer"><div id="vt" class="row"></div><div id="zoom"><img alt=""></div></dialog>
 <dialog id="studio" aria-label="SUNBEAM 3D studio"><div class="row"><b>SUNBEAM</b><button class="circle" aria-label="Close studio" data-close><svg><use href="#close"/></svg></button></div><div id="frame"></div></dialog>
-<script defer src="gallery/three.js"></script>
+
 <script>
 const assets={"tides":"gallery/tides.webp","wear":"gallery/wear.webp","mono":"gallery/mono.webp","portrait":"gallery/portrait.webp","coffee":"gallery/coffee.webp","tidesIndex":"gallery/tidesIndex.webp","duneIndex":"gallery/duneIndex.webp","wearIndex":"gallery/wearIndex.webp","monoIndex":"gallery/monoIndex.webp","dune":"gallery/dune.webp","coffeePoster":"gallery/coffeePoster.webp"};
 const works=[
@@ -501,7 +501,7 @@ function initGL(){
       gl_FragColor=vec4(rgb,a);}`});
    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1,28,1),mat);mesh.frustumCulled=false;scene.add(mesh);return mesh;
   });
-  art.append(canvas)
+  art.replaceChildren(canvas)
  }catch(e){simple()}
 }
 function resize(){
@@ -729,7 +729,7 @@ const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.is
  const pic=document.createElement('picture'),av=document.createElement('source');
  av.type='image/avif';av.srcset=set('avif');im.before(pic);pic.append(av,im);
  im.onload=()=>im.classList.add('ready');
- im.onerror=()=>{av.remove();im.removeAttribute('srcset');im.onerror=null;im.src='s'+n+'.webp'};
+ im.onerror=()=>{av.remove();im.removeAttribute('srcset');im.onerror=()=>{im.onerror=null;im.src='s'+n+'.webp'};im.src='display/1200-'+n+'.webp'};
  im.loading='eager';im.srcset=set('webp');im.src='display/1200-'+n+'.webp'
 }},{rootMargin:'600px 0px'});
 for(const im of $$('img[data-page]')){
@@ -745,7 +745,8 @@ window.addEventListener('hashchange',followLink);
 window.onscroll=()=>{if(!scrolling)scrolling=requestAnimationFrame(scrollFrame)};
 window.onresize=resize;
 window.addEventListener('DOMContentLoaded',()=>{
- initGL();mark();makeStory();resize();if(location.hash)followLink();
+ simple();mark();makeStory();resize();
+ const lib=document.createElement("script");lib.src="gallery/three.js";lib.fetchPriority="low";lib.onload=()=>{initGL();resize()};document.head.append(lib);if(location.hash)followLink();
 });
 const btnClose='<button data-close aria-label="Close" class="circle">'+icon('close')+'</button>';
 function menu(page){
