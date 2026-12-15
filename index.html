@@ -369,6 +369,7 @@ main{display:flex;flex-direction:column}#intro{height:200svh;flex:none}#story se
 #takeover[data-project="dune"] #postertext{padding:0 5% 6%;background:linear-gradient(transparent 84%,#000b)}
 #takeover[data-project="dune"] h2{font-size:min(9vw,6svh)}
 #takeover[data-project="dune"] p{max-width:90vw;font-size:min(4vw,2.4svh);margin-top:4px}}
+@media(min-aspect-ratio:4/3){#takeover[data-project=mono] img{width:128%;max-width:none;left:-8%;object-position:50% 56%}}@media(max-aspect-ratio:4/3){#takeover[data-project=mono] img{object-position:58% 56%}}
 </style>
 <link rel="preload" as="image" href="gallery/tides-card.webp" fetchpriority="high"><style>.spread,.endpage{background:url(previews.webp) center var(--row)/100% 1900% no-repeat}.spread picture{display:block}.spread img,.endpage{opacity:0;transition:opacity .2s}.spread img.ready,.endpage.ready{opacity:1}</style></head>
 <body>
@@ -501,7 +502,7 @@ function poster(p){
  const hd=loadingHD[p.id]=new Image();
  hd.onload=()=>{high[p.id]=hd.src;if(works[sel]===p)poster(p)};
  hd.onerror=()=>delete loadingHD[p.id];
- hd.fetchPriority='low';hd.src='gallery/'+p.id+'-hd.webp'
+ hd.fetchPriority=p.id==='mono'?'high':'low';hd.src=p.id==='mono'?'gallery/mono-road.png':'gallery/'+p.id+'-hd.webp'
  }
 }
 function simple(){
